@@ -49,7 +49,7 @@ function topBrand() {
     </div>
     <div class="flex items-center gap-2 shrink-0">
       <span class="badge ${open ? 'badge-open' : 'badge-closed'}"><span class="w-1.5 h-1.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
-      <button class="btn btn-ghost !p-2 !rounded-full ${on ? 'is-on' : ''}" data-action="studentSound" aria-label="${esc(on ? t('guess.soundOn') : t('guess.soundOff'))}" title="${esc(on ? t('guess.soundOn') : t('guess.soundOff'))}">${icon(on ? 'volume' : 'volumeX')}</button>
+      <button class="btn btn-ghost !p-2 !rounded-full ${on ? 'is-on' : ''}" data-action="studentSound" aria-pressed="${on}" aria-label="${esc(on ? t('guess.soundOn') : t('guess.soundOff'))}" title="${esc(on ? t('guess.soundOn') : t('guess.soundOff'))}">${icon(on ? 'volume' : 'volumeX')}</button>
     </div>
   </div>`;
 }

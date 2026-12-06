@@ -55,7 +55,7 @@ function header() {
             <span class="badge mt-1 ${open ? 'badge-open' : 'badge-closed'}"><span class="w-1.5 h-1.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
           </div>
         </button>
-        <button class="btn btn-indigo hdr-btn shrink-0" data-action="openPreview">${icon('phone')}<span>${esc(t('header.preview'))}</span></button>
+        <button class="btn btn-indigo hdr-btn shrink-0" data-action="openPreview" aria-label="${esc(t('header.preview'))}" title="${esc(t('header.preview'))}">${icon('phone')}<span>${esc(t('header.preview'))}</span></button>
       </div>
     </div>
   </header>`;
@@ -254,7 +254,7 @@ function guessTab() {
           </div>
           <span class="badge ${open ? 'badge-open' : 'badge-closed'} text-sm !px-3 !py-1"><span class="w-1.5 h-1.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
         </div>
-        <button class="mt-5 block w-full max-w-[280px] mx-auto group relative" data-action="openQr">
+        <button class="mt-5 block w-full max-w-[280px] mx-auto group relative" data-action="openQr" aria-label="${esc(t('guessAdmin.qrBig'))}" title="${esc(t('guessAdmin.qrBig'))}">
           <div class="qr-box p-4 shadow-2xl shadow-black/40 transition group-hover:scale-[1.02] ${open ? '' : 'opacity-40 grayscale'}" id="qr-card" data-morph-skip></div>
           <span class="absolute bottom-2 right-2 w-9 h-9 rounded-xl bg-navy-900/80 text-white grid place-items-center opacity-0 group-hover:opacity-100 transition">${icon('maximize')}</span>
         </button>
@@ -398,12 +398,12 @@ function drawTab() {
           <h3 class="text-lg font-bold text-white">${esc(t('draw.settingsTitle'))}</h3>
           <p class="text-sm text-slate-400 mt-0.5">${esc(t('draw.settingsSub'))}</p>
           <div class="mt-4 flex items-center gap-3">
-            <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="-1" ${n <= 1 ? 'disabled' : ''} aria-label="-">${icon('minus', 'w-5 h-5')}</button>
+            <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="-1" ${n <= 1 ? 'disabled' : ''} aria-label="${esc(t('draw.decrease'))}" title="${esc(t('draw.decrease'))}">${icon('minus', 'w-5 h-5')}</button>
             <div class="flex-1 relative">
               <input class="field text-center !text-4xl !font-black !py-2.5 tabular-nums" type="number" inputmode="numeric" min="1" max="100" data-bind="drawCount" value="${n}" aria-label="${esc(t('draw.settingsTitle'))}" />
               <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">${esc(t('common.unitPeople'))}</span>
             </div>
-            <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="1" ${n >= 100 ? 'disabled' : ''} aria-label="+">${icon('plus', 'w-5 h-5')}</button>
+            <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="1" ${n >= 100 ? 'disabled' : ''} aria-label="${esc(t('draw.increase'))}" title="${esc(t('draw.increase'))}">${icon('plus', 'w-5 h-5')}</button>
           </div>
           <div class="mt-4">
             <div class="eyebrow mb-2">${esc(t('draw.quick'))}</div>
@@ -510,7 +510,7 @@ export function adminModal() {
     return `
     <div class="modal-backdrop grid place-items-center p-4" data-action="closeModal" data-self="1">
       <div class="modal-panel glass-strong rounded-[2rem] w-full max-w-[min(92vw,1100px)] p-6 sm:p-10 relative">
-        <button class="absolute top-4 right-4 btn btn-ghost btn-icon !rounded-full" data-action="closeModal" aria-label="${esc(t('common.close'))}">${icon('x', 'w-5 h-5')}</button>
+        <button class="absolute top-4 right-4 btn btn-ghost btn-icon !rounded-full" data-action="closeModal" aria-label="${esc(t('common.close'))}" title="${esc(t('common.close'))}">${icon('x', 'w-5 h-5')}</button>
         <div class="grid md:grid-cols-[auto_minmax(340px,1fr)] gap-8 md:gap-12 items-center">
           <div class="qr-box p-5 sm:p-6 mx-auto w-[min(78vw,62vh)] md:w-[min(40vw,66vh)] ${open ? '' : 'opacity-40 grayscale'}" id="qr-big" data-morph-skip></div>
           <div class="text-center md:text-left">
