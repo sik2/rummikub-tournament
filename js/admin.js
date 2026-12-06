@@ -237,7 +237,8 @@ function guessTab() {
   if (app.filter !== 'all') rows = rows.filter((g) => g.pick === app.filter);
   if (q) {
     rows = rows.filter((g) => {
-      const hay = [`${g.cls}반`, `${g.num}번`, String(g.cls), String(g.num), g.name, `${g.cls}반 ${g.num}번`].join(' ').toLowerCase();
+      const C = t('common.clsSuffix'); const N = t('common.numSuffix');
+      const hay = [`${g.cls}${C}`, `${g.num}${N}`, String(g.cls), String(g.num), g.name, `${g.cls}${C} ${g.num}${N}`].join(' ').toLowerCase();
       return q.split(/\s+/).every((w) => hay.includes(w));
     });
   }
@@ -261,7 +262,7 @@ function guessTab() {
         ${isLocalhost() ? `<div class="mt-3 rounded-xl bg-amber-400/10 border border-amber-400/25 text-amber-200 text-xs p-3 leading-relaxed">${esc(t('guessAdmin.localhostWarn'))}</div>` : ''}
         <div class="mt-5 rounded-2xl bg-white/[0.04] border border-white/[0.06] p-4 flex items-center justify-between">
           <div class="flex items-center gap-2 text-slate-300 font-semibold">${icon('users', 'w-5 h-5 text-indigo-300')}${esc(t('guessAdmin.participants'))}</div>
-          <div class="text-4xl font-black text-white tabular-nums">${total}<span class="text-lg text-slate-400 font-bold ml-1">명</span></div>
+          <div class="text-4xl font-black text-white tabular-nums">${total}<span class="text-lg text-slate-400 font-bold ml-1">${esc(t('common.unitPeople'))}</span></div>
         </div>
         <div class="mt-4 grid grid-cols-2 gap-2">
           <button class="btn btn-ghost btn-lg" data-action="openQr">${icon('maximize')}${esc(t('guessAdmin.qrBig'))}</button>
@@ -301,7 +302,7 @@ function guessTab() {
                   ${lead ? `<span class="text-gold-300">${icon('crown', 'w-4 h-4')}</span>` : ''}
                   <span class="text-lg lg:text-xl font-bold truncate ${f.ready ? 'text-white' : 'text-slate-500'}">${esc(f.name || t('bracket.waiting'))}</span>
                 </div>
-                <div class="shrink-0 tabular-nums"><span class="text-xl lg:text-2xl font-black ${lead ? 'text-gold-200' : 'text-white'}">${c}</span><span class="ml-0.5 text-sm text-slate-400 font-semibold">표 · ${pct}%</span></div>
+                <div class="shrink-0 tabular-nums"><span class="text-xl lg:text-2xl font-black ${lead ? 'text-gold-200' : 'text-white'}">${c}</span><span class="ml-0.5 text-sm text-slate-400 font-semibold">${esc(t('common.unitVotes'))} · ${pct}%</span></div>
               </div>
               <div class="bar-track h-3.5"><div class="bar-fill ${lead ? 'is-lead' : ''}" style="width:${pct}%"></div></div>
             </div>`;
@@ -389,7 +390,7 @@ function drawTab() {
           </div>
           <div class="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-4">
             <div class="eyebrow">${esc(t('draw.correctLabel'))}</div>
-            <div class="mt-2 text-2xl font-extrabold text-white tabular-nums">${pool.length}<span class="text-base text-slate-400 ml-0.5">명</span></div>
+            <div class="mt-2 text-2xl font-extrabold text-white tabular-nums">${pool.length}<span class="text-base text-slate-400 ml-0.5">${esc(t('common.unitPeople'))}</span></div>
           </div>
         </div>
 
@@ -400,14 +401,14 @@ function drawTab() {
             <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="-1" ${n <= 1 ? 'disabled' : ''} aria-label="-">${icon('minus', 'w-5 h-5')}</button>
             <div class="flex-1 relative">
               <input class="field text-center !text-4xl !font-black !py-2.5 tabular-nums" type="number" inputmode="numeric" min="1" max="100" data-bind="drawCount" value="${n}" aria-label="${esc(t('draw.settingsTitle'))}" />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">명</span>
+              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">${esc(t('common.unitPeople'))}</span>
             </div>
             <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="1" ${n >= 100 ? 'disabled' : ''} aria-label="+">${icon('plus', 'w-5 h-5')}</button>
           </div>
           <div class="mt-4">
             <div class="eyebrow mb-2">${esc(t('draw.quick'))}</div>
             <div class="grid grid-cols-5 gap-2">
-              ${QUICK.map((q) => `<button class="chip justify-center !px-0 ${n === q ? 'is-active' : ''}" data-action="drawQuick" data-n="${q}">${q}명</button>`).join('')}
+              ${QUICK.map((q) => `<button class="chip justify-center !px-0 ${n === q ? 'is-active' : ''}" data-action="drawQuick" data-n="${q}">${esc(t('common.people', { n: q }))}</button>`).join('')}
             </div>
           </div>
         </div>
@@ -442,7 +443,7 @@ function drawResults(d) {
     <div class="flex flex-wrap items-center gap-3 mb-6">
       <div class="mr-auto">
         <h3 class="text-2xl lg:text-3xl font-extrabold text-white">${esc(t('draw.resultTitle'))}</h3>
-        <div class="mt-1 text-slate-400 font-semibold"><span class="text-gold-200 text-xl font-black tabular-nums">${shown}</span> / <span class="tabular-nums">${total}</span>명 공개</div>
+        <div class="mt-1 text-slate-400 font-semibold"><span class="text-gold-200 text-xl font-black tabular-nums">${shown}</span> / <span class="tabular-nums">${total}</span>${esc(t('common.revealSuffix'))}</div>
       </div>
       <div class="flex items-center rounded-xl bg-white/[0.05] border border-white/10 p-1">
         <button class="px-3 py-1.5 rounded-lg text-sm font-semibold transition ${app.drawSort === 'draw' ? 'bg-white/15 text-white' : 'text-slate-400 hover:text-white'}" data-action="drawSort" data-sort="draw">${esc(t('draw.sortDraw'))}</button>
@@ -539,7 +540,7 @@ export function adminView() {
     ${header()}
     ${tabbar()}
     <main class="max-w-[1720px] mx-auto px-4 lg:px-8 py-8 pb-24" data-key="tab-${app.tab}">${body}</main>
-    ${!audio.started && audio.prefs.bgm ? `<div class="fixed bottom-5 left-5 z-30 glass-strong rounded-full pl-3 pr-4 py-2 text-sm text-slate-300 flex items-center gap-2 fade-up">${icon('music', 'w-4 h-4 text-gold-300')}${esc(t('media.tapToStart'))}</div>` : ''}`;
+    ${!audio.started && audio.prefs.bgm ? `<div class="fixed bottom-5 left-5 z-30 pointer-events-none glass-strong rounded-full pl-3 pr-4 py-2 text-sm text-slate-300 flex items-center gap-2 fade-up">${icon('music', 'w-4 h-4 text-gold-300')}${esc(t('media.tapToStart'))}</div>` : ''}`;
 }
 
 /* ================================================================== */
@@ -594,7 +595,7 @@ async function runCloseCountdown() {
         <div class="mx-auto w-20 h-20 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 grid place-items-center pop-in">${icon('lock', 'w-9 h-9')}</div>
         <h2 class="mt-6 text-3xl sm:text-5xl font-black text-white tracking-tight">${esc(t('closing.doneTitle'))}</h2>
         <div class="mt-8 text-slate-400 font-semibold text-lg">${esc(t('closing.doneBody'))}</div>
-        <div class="mt-2 text-7xl sm:text-8xl font-black text-gold-grad tabular-nums">${count}<span class="text-3xl sm:text-4xl ml-1">명</span></div>
+        <div class="mt-2 text-7xl sm:text-8xl font-black text-gold-grad tabular-nums">${count}<span class="text-3xl sm:text-4xl ml-1">${esc(t('common.unitPeople'))}</span></div>
         <button class="mt-10 btn btn-gold btn-lg min-w-40" id="cd-ok">${esc(t('closing.ok'))}</button>
       </div>
     </div>`).querySelector('#cd-ok').addEventListener('click', () => { clearOverlay(); });

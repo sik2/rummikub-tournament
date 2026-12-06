@@ -98,7 +98,7 @@ function doneCard(lock) {
     <div class="mt-7 rounded-2xl bg-navy-950/50 border border-white/[0.07] divide-y divide-white/[0.06]">
       <div class="px-5 py-4">
         <div class="eyebrow">${esc(t('guess.doneMine'))}</div>
-        <div class="mt-1.5 text-xl font-bold text-white">${esc(g.cls)}반 ${esc(g.num)}번 ${esc(g.name)}</div>
+        <div class="mt-1.5 text-xl font-bold text-white">${esc(t('common.clsNumName', { cls: g.cls, num: g.num, name: g.name }))}</div>
       </div>
       <div class="px-5 py-4">
         <div class="eyebrow">${esc(t('guess.donePick'))}</div>

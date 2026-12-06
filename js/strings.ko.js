@@ -63,6 +63,12 @@ export const KO = {
     delete: '삭제',
     people: '{n}명',
     votes: '{n}표',
+    unitPeople: '명',
+    unitVotes: '표',
+    clsNumName: '{cls}반 {num}번 {name}',
+    clsSuffix: '반',
+    numSuffix: '번',
+    revealSuffix: '명 공개',
   },
 
   bracket: {
@@ -159,7 +165,6 @@ export const KO = {
     start: '{n}명 랜덤 추첨 시작!',
     rolling: '행운의 당첨자를 뽑는 중...',
     resultTitle: '당첨자 발표',
-    revealCount: '공개 {x} / {y}명',
     sortDraw: '추첨 순',
     sortClass: '반·번호 순',
     copy: '명단 복사',
