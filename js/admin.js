@@ -775,7 +775,13 @@ export const adminActions = {
 
   drawStep(el) { app.drawCount = Math.min(100, Math.max(1, app.drawCount + Number(el.dataset.d))); rerender(); },
   drawQuick(el) { app.drawCount = Number(el.dataset.n); rerender(); },
-  startDraw() { runDraw(); },
+  async startDraw() {
+    if (validDraw()) {
+      const ok = await confirmDialog({ title: t('draw.redrawTitle'), body: t('draw.redrawBody'), okText: t('draw.redraw'), icon: 'shuffle' });
+      if (!ok) return;
+    }
+    runDraw();
+  },
   async redraw() {
     const ok = await confirmDialog({ title: t('draw.redrawTitle'), body: t('draw.redrawBody'), okText: t('draw.redraw'), icon: 'shuffle' });
     if (!ok) return;
