@@ -20,9 +20,11 @@ function header() {
   const open = s?.guessOpen !== false;
   const bgmFile = audio.bgmFileName;
   const celebFile = audio.celebFileName;
+  const sfxLabel = p.sfx ? t('header.sfxOn') : t('header.sfxOff');
+  const bgmLabel = p.bgm ? t('header.bgmOn') : t('header.bgmOff');
   return `
   <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-navy-900/70 backdrop-blur-xl">
-    <div class="max-w-[1720px] mx-auto px-4 lg:px-8 h-[76px] flex items-center gap-5">
+    <div class="max-w-[1720px] mx-auto px-4 lg:px-8 h-[76px] flex items-center gap-4 2xl:gap-6">
       <div class="flex items-center gap-3 shrink-0">
         <div class="relative hidden sm:block">
           <span class="tile text-tile-red -rotate-6 absolute -left-1 top-0 scale-90 opacity-70">7</span>
@@ -38,22 +40,22 @@ function header() {
         </div>
       </div>
 
-      <div class="ml-auto min-w-0 flex items-center gap-2 scroll-x flex-nowrap py-2 -my-2">
-        <button class="btn btn-ghost" data-action="resetBracket" title="${esc(t('header.reset'))}">${icon('reset')}<span>${esc(t('header.reset'))}</span></button>
-        <span class="w-px h-7 bg-white/10 mx-1 shrink-0"></span>
-        <button class="btn btn-ghost ${p.sfx ? 'is-on' : ''}" data-action="toggleSfx" aria-pressed="${p.sfx}">${icon(p.sfx ? 'volume' : 'volumeX')}<span>${esc(p.sfx ? t('header.sfxOn') : t('header.sfxOff'))}</span></button>
-        <button class="btn btn-ghost ${p.bgm ? 'is-on' : ''}" data-action="toggleBgm" aria-pressed="${p.bgm}">${icon(p.bgm ? 'music' : 'musicOff')}<span>${esc(p.bgm ? t('header.bgmOn') : t('header.bgmOff'))}</span></button>
-        <button class="btn btn-ghost ${bgmFile ? 'is-on' : ''}" data-action="fileBtn" data-kind="bgm" title="${esc(bgmFile ? `${t('header.fileLoadedBgm')}: ${bgmFile}` : t('header.builtinBgm'))}">${icon('upload')}<span>${esc(t('header.bgmLoad'))}</span>${bgmFile ? '<span class="w-1.5 h-1.5 rounded-full bg-gold-300"></span>' : ''}</button>
-        <button class="btn btn-ghost ${celebFile ? 'is-on' : ''}" data-action="fileBtn" data-kind="celeb" title="${esc(celebFile ? `${t('header.fileLoadedCeleb')}: ${celebFile}` : t('header.builtinCeleb'))}">${icon('party')}<span>${esc(t('header.celebLoad'))}</span>${celebFile ? '<span class="w-1.5 h-1.5 rounded-full bg-gold-300"></span>' : ''}</button>
-        <span class="w-px h-7 bg-white/10 mx-1 shrink-0"></span>
-        <button class="group flex items-center gap-2.5 rounded-xl pl-1.5 pr-3 py-1.5 bg-white/[0.05] border border-white/10 hover:border-gold-300/50 hover:bg-white/[0.08] transition shrink-0" data-action="openQr" title="${esc(t('qrModal.title'))}">
+      <div class="ml-auto min-w-0 flex items-center gap-1.5 2xl:gap-2 scroll-x flex-nowrap py-2 -my-2">
+        <button class="btn btn-ghost hdr-btn" data-action="resetBracket" title="${esc(t('header.reset'))}" aria-label="${esc(t('header.reset'))}">${icon('reset')}<span>${esc(t('header.reset'))}</span></button>
+        <span class="hdr-sep"></span>
+        <button class="btn btn-ghost hdr-btn hdr-compact ${p.sfx ? 'is-on' : ''}" data-action="toggleSfx" aria-pressed="${p.sfx}" title="${esc(sfxLabel)}" aria-label="${esc(sfxLabel)}">${icon(p.sfx ? 'volume' : 'volumeX')}<span class="hdr-label">${esc(sfxLabel)}</span></button>
+        <button class="btn btn-ghost hdr-btn hdr-compact ${p.bgm ? 'is-on' : ''}" data-action="toggleBgm" aria-pressed="${p.bgm}" title="${esc(bgmLabel)}" aria-label="${esc(bgmLabel)}">${icon(p.bgm ? 'music' : 'musicOff')}<span class="hdr-label">${esc(bgmLabel)}</span></button>
+        <button class="btn btn-ghost hdr-btn hdr-compact relative ${bgmFile ? 'is-on' : ''}" data-action="fileBtn" data-kind="bgm" aria-label="${esc(t('header.bgmLoad'))}" title="${esc(bgmFile ? `${t('header.fileLoadedBgm')}: ${bgmFile}` : `${t('header.bgmLoad')} · ${t('header.builtinBgm')}`)}">${icon('upload')}<span class="hdr-label">${esc(t('header.bgmLoad'))}</span>${bgmFile ? '<span class="hdr-dot"></span>' : ''}</button>
+        <button class="btn btn-ghost hdr-btn hdr-compact relative ${celebFile ? 'is-on' : ''}" data-action="fileBtn" data-kind="celeb" aria-label="${esc(t('header.celebLoad'))}" title="${esc(celebFile ? `${t('header.fileLoadedCeleb')}: ${celebFile}` : `${t('header.celebLoad')} · ${t('header.builtinCeleb')}`)}">${icon('party')}<span class="hdr-label">${esc(t('header.celebLoad'))}</span>${celebFile ? '<span class="hdr-dot"></span>' : ''}</button>
+        <span class="hdr-sep"></span>
+        <button class="group flex items-center gap-2.5 rounded-xl pl-1.5 pr-3 py-1.5 bg-white/[0.05] border border-white/10 hover:border-gold-300/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300/80 focus-visible:outline-offset-2 transition shrink-0" data-action="openQr" title="${esc(t('qrModal.title'))}">
           <div class="qr-box w-10 h-10 p-1 rounded-lg" id="qr-mini" data-morph-skip></div>
           <div class="text-left leading-tight">
             <div class="text-[0.8rem] font-bold text-white whitespace-nowrap">${esc(t('header.qrLabel'))}</div>
             <span class="badge mt-1 ${open ? 'badge-open' : 'badge-closed'}"><span class="w-1.5 h-1.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
           </div>
         </button>
-        <button class="btn btn-indigo" data-action="openPreview">${icon('phone')}<span>${esc(t('header.preview'))}</span></button>
+        <button class="btn btn-indigo hdr-btn shrink-0" data-action="openPreview">${icon('phone')}<span>${esc(t('header.preview'))}</span></button>
       </div>
     </div>
   </header>`;
@@ -101,8 +103,8 @@ function sectionTitle(eyebrow, title, sub, right = '') {
   <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
     <div>
       ${eyebrow ? `<div class="eyebrow mb-1.5">${esc(eyebrow)}</div>` : ''}
-      <h2 class="text-2xl lg:text-3xl font-extrabold tracking-tight text-white">${title}</h2>
-      ${sub ? `<p class="mt-1.5 text-slate-400 text-sm lg:text-base">${esc(sub)}</p>` : ''}
+      <h2 class="text-2xl lg:text-[1.75rem] font-extrabold tracking-tight text-white leading-tight">${title}</h2>
+      ${sub ? `<p class="mt-1.5 text-slate-400 text-sm lg:text-[0.95rem]">${esc(sub)}</p>` : ''}
     </div>
     ${right}
   </div>`;
@@ -171,7 +173,7 @@ function finalCard(f) {
   const someChamp = !!s.champion;
   const initial = f.name ? [...f.name][0] : '';
   return `
-  <div class="finalist glass rounded-3xl p-6 lg:p-7 text-center flex flex-col items-center ${!f.ready ? 'is-empty' : ''} ${isChamp ? 'is-champion shine' : someChamp ? 'is-dim' : ''}">
+  <div class="finalist glass rounded-3xl px-6 pb-6 pt-9 lg:px-7 lg:pb-7 lg:pt-10 text-center flex flex-col items-center ${!f.ready ? 'is-empty' : ''} ${isChamp ? 'is-champion shine' : someChamp ? 'is-dim' : ''}">
     <div class="relative mb-4">
       ${isChamp ? `<div class="absolute -top-7 left-1/2 -translate-x-1/2 text-gold-300 pop-in">${icon('crown', 'w-8 h-8')}</div>` : ''}
       <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-full grid place-items-center text-3xl lg:text-4xl font-black ${f.ready ? (isChamp ? 'bg-gradient-to-b from-gold-200 to-gold-500 text-navy-900' : 'bg-gradient-to-b from-indigo-400/40 to-indigo-600/30 text-white border border-white/15') : 'bg-white/[0.04] border border-dashed border-white/15 text-slate-600'}">
@@ -197,7 +199,7 @@ function bracketTab() {
   const ready = fs.filter((f) => f.ready).length;
   return `
   <section class="fade-up">
-    ${sectionTitle('Preliminaries', esc(t('bracket.prelimTitle')), t('bracket.prelimSub'))}
+    ${sectionTitle('', esc(t('bracket.prelimTitle')), t('bracket.prelimSub'))}
     <div class="grid gap-5 md:grid-cols-2 2xl:grid-cols-4">
       ${TEAMS.map(teamCard).join('')}
       ${byeCard()}
@@ -205,7 +207,7 @@ function bracketTab() {
   </section>
 
   <section class="mt-12 fade-up">
-    ${sectionTitle('Grand Final', `<span class="text-gold-grad">${esc(t('bracket.finalTitle'))}</span>`, t('bracket.finalSub'),
+    ${sectionTitle('', `<span class="text-gold-grad">${esc(t('bracket.finalTitle'))}</span>`, t('bracket.finalSub'),
       `<span class="chip !cursor-default ${ready === 4 ? 'is-active' : ''}">${icon('users', 'w-4 h-4')}${esc(t('bracket.finalistsReady', { n: ready }))}</span>`)}
     <div class="relative">
       <div class="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-b from-gold-400/[0.06] to-indigo-500/[0.06] blur-2xl pointer-events-none"></div>
@@ -299,7 +301,7 @@ function guessTab() {
                   ${lead ? `<span class="text-gold-300">${icon('crown', 'w-4 h-4')}</span>` : ''}
                   <span class="text-lg lg:text-xl font-bold truncate ${f.ready ? 'text-white' : 'text-slate-500'}">${esc(f.name || t('bracket.waiting'))}</span>
                 </div>
-                <div class="shrink-0 tabular-nums"><span class="text-xl lg:text-2xl font-black ${lead ? 'text-gold-200' : 'text-white'}">${c}</span><span class="text-sm text-slate-400 font-semibold">표 · ${pct}%</span></div>
+                <div class="shrink-0 tabular-nums"><span class="text-xl lg:text-2xl font-black ${lead ? 'text-gold-200' : 'text-white'}">${c}</span><span class="ml-0.5 text-sm text-slate-400 font-semibold">표 · ${pct}%</span></div>
               </div>
               <div class="bar-track h-3.5"><div class="bar-fill ${lead ? 'is-lead' : ''}" style="width:${pct}%"></div></div>
             </div>`;
@@ -322,26 +324,26 @@ function guessTab() {
         <div class="overflow-x-auto -mx-2 scroll-y">
           <table class="roster w-full text-left min-w-[560px]">
             <thead>
-              <tr class="text-xs uppercase tracking-wider text-slate-400 border-b border-white/[0.07]">
-                <th class="px-3 py-3 font-bold w-16">${esc(t('guessAdmin.colClass'))}</th>
-                <th class="px-3 py-3 font-bold w-16">${esc(t('guessAdmin.colNum'))}</th>
-                <th class="px-3 py-3 font-bold">${esc(t('guessAdmin.colName'))}</th>
-                <th class="px-3 py-3 font-bold">${esc(t('guessAdmin.colPick'))}</th>
-                <th class="px-3 py-3 font-bold hidden md:table-cell">${esc(t('guessAdmin.colTime'))}</th>
-                <th class="px-3 py-3 font-bold text-right w-20">${esc(t('guessAdmin.colAction'))}</th>
+              <tr class="text-[0.8rem] text-slate-400 border-b border-white/[0.08]">
+                <th class="px-3 py-3 font-semibold w-16">${esc(t('guessAdmin.colClass'))}</th>
+                <th class="px-3 py-3 font-semibold w-16">${esc(t('guessAdmin.colNum'))}</th>
+                <th class="px-3 py-3 font-semibold">${esc(t('guessAdmin.colName'))}</th>
+                <th class="px-3 py-3 font-semibold">${esc(t('guessAdmin.colPick'))}</th>
+                <th class="px-3 py-3 font-semibold hidden md:table-cell">${esc(t('guessAdmin.colTime'))}</th>
+                <th class="px-3 py-3 font-semibold text-right w-20">${esc(t('guessAdmin.colAction'))}</th>
               </tr>
             </thead>
             <tbody>
               ${rows.length ? rows.map((g) => `
               <tr class="border-b border-white/[0.04]" data-key="${esc(g.id)}">
-                <td class="px-3 py-3 font-bold tabular-nums">${esc(g.cls)}</td>
-                <td class="px-3 py-3 font-bold tabular-nums">${esc(g.num)}</td>
-                <td class="px-3 py-3 font-semibold text-white">${esc(g.name)}</td>
+                <td class="px-3 py-3 font-bold tabular-nums text-slate-200">${esc(g.cls)}</td>
+                <td class="px-3 py-3 font-bold tabular-nums text-slate-200">${esc(g.num)}</td>
+                <td class="px-3 py-3 font-semibold text-white text-[1.05rem]">${esc(g.name)}</td>
                 <td class="px-3 py-3"><span class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${s.champion && g.pick === s.champion ? 'bg-gold-400/15 text-gold-200' : 'bg-white/[0.06] text-slate-200'}">${esc(finalistName(g.pick, g.pickName || t('guessAdmin.pickUnknown')))}</span></td>
                 <td class="px-3 py-3 text-sm text-slate-400 tabular-nums hidden md:table-cell">${esc(fmtTime(g.createdAt))}</td>
-                <td class="px-3 py-3 text-right"><button class="btn btn-ghost btn-icon hover:!text-rose-300 hover:!border-rose-400/40" data-action="deleteGuess" data-id="${esc(g.id)}" title="${esc(t('common.delete'))}" aria-label="${esc(t('common.delete'))}">${icon('trash')}</button></td>
+                <td class="px-3 py-3 text-right"><button class="btn btn-icon row-del border" data-action="deleteGuess" data-id="${esc(g.id)}" title="${esc(t('common.delete'))}" aria-label="${esc(t('common.delete'))}">${icon('trash')}</button></td>
               </tr>`).join('') : `
-              <tr><td colspan="6" class="px-3 py-14 text-center text-slate-500">${esc(total ? t('guessAdmin.rosterEmpty') : t('guessAdmin.statsEmpty'))}</td></tr>`}
+              <tr><td colspan="6" class="px-3 py-16 text-center"><div class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.07] grid place-items-center text-slate-500">${icon(total ? 'search' : 'users', 'w-5 h-5')}</div><div class="text-slate-400 font-medium">${esc(total ? t('guessAdmin.rosterEmpty') : t('guessAdmin.statsEmpty'))}</div></td></tr>`}
             </tbody>
           </table>
         </div>
@@ -508,17 +510,17 @@ export function adminModal() {
     <div class="modal-backdrop grid place-items-center p-4" data-action="closeModal" data-self="1">
       <div class="modal-panel glass-strong rounded-[2rem] w-full max-w-[min(92vw,1100px)] p-6 sm:p-10 relative">
         <button class="absolute top-4 right-4 btn btn-ghost btn-icon !rounded-full" data-action="closeModal" aria-label="${esc(t('common.close'))}">${icon('x', 'w-5 h-5')}</button>
-        <div class="grid md:grid-cols-[auto_1fr] gap-8 md:gap-12 items-center">
-          <div class="qr-box p-5 sm:p-6 mx-auto w-[min(78vw,62vh)] md:w-[min(46vw,70vh)] ${open ? '' : 'opacity-40 grayscale'}" id="qr-big" data-morph-skip></div>
+        <div class="grid md:grid-cols-[auto_minmax(340px,1fr)] gap-8 md:gap-12 items-center">
+          <div class="qr-box p-5 sm:p-6 mx-auto w-[min(78vw,62vh)] md:w-[min(40vw,66vh)] ${open ? '' : 'opacity-40 grayscale'}" id="qr-big" data-morph-skip></div>
           <div class="text-center md:text-left">
             <span class="badge ${open ? 'badge-open' : 'badge-closed'} text-base !px-4 !py-1.5"><span class="w-2 h-2 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
-            <h2 class="mt-5 text-5xl lg:text-7xl font-black text-gold-grad tracking-tight">${esc(t('qrModal.title'))}</h2>
-            <p class="mt-4 text-xl lg:text-2xl text-slate-200 font-semibold leading-snug">${esc(t('qrModal.sub'))}</p>
+            <h2 class="mt-5 text-5xl xl:text-6xl font-black text-gold-grad tracking-tight leading-[1.1] whitespace-nowrap">${esc(t('qrModal.title'))}</h2>
+            <p class="mt-4 text-xl lg:text-2xl text-slate-200 font-semibold leading-snug max-w-md md:mx-0 mx-auto">${esc(t('qrModal.sub'))}</p>
             <div class="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white/[0.06] border border-white/10 px-5 py-4">
               ${icon('users', 'w-7 h-7 text-indigo-300')}
-              <span class="text-3xl lg:text-4xl font-black text-white tabular-nums">${esc(t('qrModal.count', { n: store.guesses.length }))}</span>
+              <span class="text-3xl lg:text-4xl font-black text-white tabular-nums whitespace-nowrap">${esc(t('qrModal.count', { n: store.guesses.length }))}</span>
             </div>
-            <div class="mt-6 text-sm text-slate-500 break-all font-mono">${esc(guessUrl())}</div>
+            <div class="mt-6 text-sm text-slate-500 break-all font-mono leading-relaxed">${esc(guessUrl())}</div>
           </div>
         </div>
       </div>
@@ -572,7 +574,7 @@ async function runCloseCountdown() {
   const root = overlay(`
     <div class="modal-backdrop !z-[100] !bg-navy-950/90 grid place-items-center overflow-hidden" id="cd-wrap">
       <div class="text-center relative">
-        <div class="eyebrow !text-base !tracking-[0.3em] text-gold-200/80">${esc(t('closing.countdownTitle'))}</div>
+        <div class="text-xl sm:text-2xl font-bold text-gold-200/85">${esc(t('closing.countdownTitle'))}</div>
         <div class="relative h-[min(36vw,24rem)] min-h-[10rem] grid place-items-center glow-gold" id="cd-stage"></div>
       </div>
     </div>`);

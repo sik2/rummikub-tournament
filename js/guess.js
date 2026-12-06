@@ -83,7 +83,7 @@ function doneCard(lock) {
   if (s.champion) {
     const ok = s.champion === g.pick;
     result = `
-    <div class="mt-4 rounded-2xl p-4 border ${ok ? 'bg-gold-400/12 border-gold-400/50 text-gold-100' : 'bg-white/[0.04] border-white/10 text-slate-300'} font-bold text-center">
+    <div class="mt-4 rounded-2xl p-4 border ${ok ? 'bg-gold-400/[0.12] border-gold-400/50 text-gold-100' : 'bg-white/[0.04] border-white/10 text-slate-300'} font-bold text-center">
       <div class="text-xs eyebrow !text-current opacity-70">${esc(t('guess.resultChampion'))} · ${esc(finalistName(s.champion))}</div>
       <div class="mt-1 text-lg">${esc(ok ? t('guess.resultCorrect') : t('guess.resultWrong'))}</div>
     </div>`;
@@ -157,9 +157,9 @@ function form() {
       </div>
     </div>
 
-    ${app.formError ? `<div class="rounded-2xl bg-rose-500/12 border border-rose-400/35 text-rose-100 px-4 py-3 font-semibold text-sm fade-up" role="alert" data-key="err-${esc(app.formError)}">${esc(app.formError)}</div>` : ''}
+    ${app.formError ? `<div class="rounded-2xl bg-rose-500/[0.12] border border-rose-400/35 text-rose-100 px-4 py-3 font-semibold text-sm fade-up" role="alert" data-key="err-${esc(app.formError)}">${esc(app.formError)}</div>` : ''}
 
-    <div class="sticky bottom-0 -mx-4 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] bg-gradient-to-t from-navy-900 via-navy-900/95 to-transparent">
+    <div class="submit-dock sticky bottom-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <button type="submit" class="btn btn-gold btn-lg w-full !py-4 !text-lg" ${app.submitting ? 'disabled' : ''}>
         ${app.submitting ? esc(t('guess.submitting')) : `${icon('check', 'w-5 h-5')}${esc(t('guess.submit'))}`}
       </button>
