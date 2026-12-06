@@ -26,12 +26,12 @@ export function currentLock() {
 function previewBar() {
   if (!isPreview()) return '';
   return `
-  <div class="sticky top-0 z-40 bg-indigo-600/90 backdrop-blur-xl border-b border-indigo-300/30 shadow-lg shadow-indigo-950/40">
-    <div class="max-w-3xl mx-auto px-3 py-2 flex items-center gap-2">
+  <div class="app-header sticky short:static top-0 z-40 bg-indigo-600/90 backdrop-blur-xl border-b border-indigo-300/30 shadow-lg shadow-indigo-950/40">
+    <div class="safe-x max-w-3xl mx-auto py-2 flex items-center gap-2">
       <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-indigo-100 whitespace-nowrap">${icon('eye', 'w-4 h-4')}${esc(t('guess.previewBar'))}</span>
-      <div class="ml-auto flex items-center gap-2">
-        <button class="btn !bg-white/15 hover:!bg-white/25 text-white !py-2 !px-3 text-[0.8rem]" data-action="previewBack">${icon('arrowLeft')}${esc(t('guess.previewBack'))}</button>
-        <button class="btn !bg-white text-indigo-700 hover:!bg-indigo-50 !py-2 !px-3 text-[0.8rem]" data-action="previewUnlock">${icon('unlock')}${esc(t('guess.previewUnlock'))}</button>
+      <div class="ml-auto grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
+        <button class="btn preview-btn !bg-white/15 hover:!bg-white/25 text-white !py-2 !px-3 text-[0.8rem]" data-action="previewBack">${icon('arrowLeft')}${esc(t('guess.previewBack'))}</button>
+        <button class="btn preview-btn !bg-white text-indigo-700 hover:!bg-indigo-50 !py-2 !px-3 text-[0.8rem]" data-action="previewUnlock">${icon('unlock')}${esc(t('guess.previewUnlock'))}</button>
       </div>
     </div>
   </div>`;
@@ -84,12 +84,12 @@ function doneCard(lock) {
     const ok = s.champion === g.pick;
     result = `
     <div class="mt-4 rounded-2xl p-4 border ${ok ? 'bg-gold-400/[0.12] border-gold-400/50 text-gold-100' : 'bg-white/[0.04] border-white/10 text-slate-300'} font-bold text-center">
-      <div class="text-xs eyebrow !text-current opacity-70">${esc(t('guess.resultChampion'))} · ${esc(finalistName(s.champion))}</div>
+      <div class="text-xs eyebrow !text-current opacity-70 break-all">${esc(t('guess.resultChampion'))} · ${esc(finalistName(s.champion))}</div>
       <div class="mt-1 text-lg">${esc(ok ? t('guess.resultCorrect') : t('guess.resultWrong'))}</div>
     </div>`;
   }
   return `
-  <div class="glass gold-ring rounded-3xl p-7 sm:p-8 fade-up" data-key="done">
+  <div class="glass gold-ring rounded-3xl p-5 sm:p-8 fade-up" data-key="done">
     <div class="text-center">
       <div class="mx-auto w-20 h-20 rounded-full bg-gradient-to-b from-gold-200 to-gold-500 text-navy-900 grid place-items-center pop-in shadow-[0_0_60px_-10px_rgba(240,187,75,0.9)]">${icon('check', 'w-10 h-10')}</div>
       <h2 class="mt-5 text-3xl font-black text-white">${esc(t('guess.doneTitle'))}</h2>
@@ -98,11 +98,11 @@ function doneCard(lock) {
     <div class="mt-7 rounded-2xl bg-navy-950/50 border border-white/[0.07] divide-y divide-white/[0.06]">
       <div class="px-5 py-4">
         <div class="eyebrow">${esc(t('guess.doneMine'))}</div>
-        <div class="mt-1.5 text-xl font-bold text-white">${esc(t('common.clsNumName', { cls: g.cls, num: g.num, name: g.name }))}</div>
+        <div class="mt-1.5 text-xl font-bold text-white [overflow-wrap:anywhere] text-balance">${esc(t('common.clsNumName', { cls: g.cls, num: g.num, name: g.name }))}</div>
       </div>
       <div class="px-5 py-4">
         <div class="eyebrow">${esc(t('guess.donePick'))}</div>
-        <div class="mt-1.5 text-3xl font-black text-gold-grad">${esc(pickName)}</div>
+        <div class="mt-1.5 text-3xl font-black text-gold-grad break-all text-balance">${esc(pickName)}</div>
       </div>
       <div class="px-5 py-3 flex items-center justify-between text-sm">
         <span class="text-slate-400">${esc(t('guess.doneTime'))}</span>
@@ -159,7 +159,7 @@ function form() {
 
     ${app.formError ? `<div class="rounded-2xl bg-rose-500/[0.12] border border-rose-400/35 text-rose-100 px-4 py-3 font-semibold text-sm fade-up" role="alert" data-key="err-${esc(app.formError)}">${esc(app.formError)}</div>` : ''}
 
-    <div class="submit-dock sticky bottom-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <div class="submit-dock sticky short:static bottom-0 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
       <button type="submit" class="btn btn-gold btn-lg w-full !py-4 !text-lg" ${app.submitting ? 'disabled' : ''}>
         ${app.submitting ? esc(t('guess.submitting')) : `${icon('check', 'w-5 h-5')}${esc(t('guess.submit'))}`}
       </button>
@@ -180,7 +180,7 @@ export function guessView() {
   }
   return `
   ${previewBar()}
-  <main class="max-w-lg mx-auto px-4 pt-5 pb-10" data-key="guess-main">
+  <main class="safe-x max-w-lg mx-auto pb-10 safe-pt" data-key="guess-main">
     ${topBrand()}
     ${hero()}
     ${content}

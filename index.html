@@ -13,6 +13,7 @@
     tailwind.config = {
       theme: {
         extend: {
+          screens: { short: { raw: '(max-height: 540px) and (orientation: landscape)' } },
           fontFamily: { sans: ['"Pretendard Variable"', 'Pretendard', 'system-ui', 'sans-serif'] },
           colors: {
             navy: { 950: '#050816', 900: '#070b1a', 850: '#0b1124', 800: '#0f1730', 700: '#16203f' },
@@ -32,7 +33,7 @@
   <div id="app" class="relative min-h-screen"></div>
   <div id="modal-root"></div>
   <div id="overlay-root"></div>
-  <div id="toast-root" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none"></div>
+  <div id="toast-root" class="fixed bottom-[calc(1.5rem+env(safe-area-inset-bottom))] left-1/2 -translate-x-1/2 z-[90] flex flex-col items-center gap-2 pointer-events-none"></div>
   <noscript>이 웹앱을 사용하려면 JavaScript를 활성화해 주세요.</noscript>
   <script type="module" src="js/main.js"></script>
 </body>

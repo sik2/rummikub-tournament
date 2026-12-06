@@ -22,7 +22,7 @@ export function confirmDialog({ title, body, okText = t('common.confirm'), dange
         <div class="w-12 h-12 rounded-2xl grid place-items-center mb-4 ${danger ? 'bg-rose-500/15 text-rose-300' : 'bg-gold-400/15 text-gold-300'}">${icon(ic, 'w-6 h-6')}</div>
         <h3 class="text-xl font-bold text-white">${esc(title)}</h3>
         <p class="mt-2 text-slate-300 leading-relaxed whitespace-pre-line">${esc(body)}</p>
-        <div class="mt-6 flex gap-2 justify-end">
+        <div class="mt-6 grid grid-cols-2 sm:flex gap-2 sm:justify-end">
           <button class="btn btn-ghost" data-r="0">${esc(t('common.cancel'))}</button>
           <button class="btn ${danger ? 'btn-danger' : 'btn-gold'}" data-r="1">${esc(okText)}</button>
         </div>

@@ -23,9 +23,9 @@ function header() {
   const sfxLabel = p.sfx ? t('header.sfxOn') : t('header.sfxOff');
   const bgmLabel = p.bgm ? t('header.bgmOn') : t('header.bgmOff');
   return `
-  <header class="sticky top-0 z-40 border-b border-white/[0.06] bg-navy-900/70 backdrop-blur-xl">
-    <div class="max-w-[1720px] mx-auto px-4 lg:px-8 h-[76px] flex items-center gap-4 2xl:gap-6">
-      <div class="flex items-center gap-3 shrink-0">
+  <header class="app-header sticky short:static top-0 z-40 border-b border-white/[0.06] bg-navy-900/70 backdrop-blur-xl">
+    <div class="safe-x max-w-[1720px] mx-auto py-2.5 lg:py-0 lg:h-[76px] flex flex-wrap lg:flex-nowrap items-center gap-x-3 gap-y-2 lg:gap-4 2xl:gap-6">
+      <div class="flex items-center gap-3 shrink-0 min-w-0">
         <div class="relative hidden sm:block">
           <span class="tile text-tile-red -rotate-6 absolute -left-1 top-0 scale-90 opacity-70">7</span>
           <span class="tile text-tile-blue relative left-3 rotate-3">R</span>
@@ -40,22 +40,24 @@ function header() {
         </div>
       </div>
 
-      <div class="ml-auto min-w-0 flex items-center gap-1.5 2xl:gap-2 scroll-x flex-nowrap py-2 -my-2">
+      <div class="hdr-controls order-3 lg:order-2 w-full lg:w-auto lg:ml-auto min-w-0 flex items-center gap-1.5 2xl:gap-2 flex-nowrap">
         <button class="btn btn-ghost hdr-btn" data-action="resetBracket" title="${esc(t('header.reset'))}" aria-label="${esc(t('header.reset'))}">${icon('reset')}<span>${esc(t('header.reset'))}</span></button>
         <span class="hdr-sep"></span>
         <button class="btn btn-ghost hdr-btn hdr-compact ${p.sfx ? 'is-on' : ''}" data-action="toggleSfx" aria-pressed="${p.sfx}" title="${esc(sfxLabel)}" aria-label="${esc(sfxLabel)}">${icon(p.sfx ? 'volume' : 'volumeX')}<span class="hdr-label">${esc(sfxLabel)}</span></button>
         <button class="btn btn-ghost hdr-btn hdr-compact ${p.bgm ? 'is-on' : ''}" data-action="toggleBgm" aria-pressed="${p.bgm}" title="${esc(bgmLabel)}" aria-label="${esc(bgmLabel)}">${icon(p.bgm ? 'music' : 'musicOff')}<span class="hdr-label">${esc(bgmLabel)}</span></button>
         <button class="btn btn-ghost hdr-btn hdr-compact relative ${bgmFile ? 'is-on' : ''}" data-action="fileBtn" data-kind="bgm" aria-label="${esc(t('header.bgmLoad'))}" title="${esc(bgmFile ? `${t('header.fileLoadedBgm')}: ${bgmFile}` : `${t('header.bgmLoad')} · ${t('header.builtinBgm')}`)}">${icon('upload')}<span class="hdr-label">${esc(t('header.bgmLoad'))}</span>${bgmFile ? '<span class="hdr-dot"></span>' : ''}</button>
         <button class="btn btn-ghost hdr-btn hdr-compact relative ${celebFile ? 'is-on' : ''}" data-action="fileBtn" data-kind="celeb" aria-label="${esc(t('header.celebLoad'))}" title="${esc(celebFile ? `${t('header.fileLoadedCeleb')}: ${celebFile}` : `${t('header.celebLoad')} · ${t('header.builtinCeleb')}`)}">${icon('party')}<span class="hdr-label">${esc(t('header.celebLoad'))}</span>${celebFile ? '<span class="hdr-dot"></span>' : ''}</button>
-        <span class="hdr-sep"></span>
-        <button class="group flex items-center gap-2.5 rounded-xl pl-1.5 pr-3 py-1.5 bg-white/[0.05] border border-white/10 hover:border-gold-300/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300/80 focus-visible:outline-offset-2 transition shrink-0" data-action="openQr" title="${esc(t('qrModal.title'))}">
-          <div class="qr-box w-10 h-10 p-1 rounded-lg" id="qr-mini" data-morph-skip></div>
-          <div class="text-left leading-tight">
+      </div>
+      <div class="order-2 lg:order-3 ml-auto lg:-ml-2.5 2xl:-ml-4 flex items-center gap-1.5 2xl:gap-2 shrink-0">
+        <span class="hdr-sep hidden lg:block"></span>
+        <button class="group flex items-center gap-2.5 rounded-xl p-1 sm:pl-1.5 sm:pr-3 sm:py-1.5 bg-white/[0.05] border border-white/10 hover:border-gold-300/50 hover:bg-white/[0.08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-gold-300/80 focus-visible:outline-offset-2 transition shrink-0" data-action="openQr" title="${esc(t('qrModal.title'))}" aria-label="${esc(`${t('header.qrLabel')} · ${open ? t('status.open') : t('status.closed')}`)}">
+          <div class="relative shrink-0"><div class="qr-box w-10 h-10 p-1 rounded-lg" id="qr-mini" data-morph-skip></div><span class="sm:hidden absolute -top-1 -right-1 w-3 h-3 rounded-full ring-2 ring-navy-900 ${open ? 'bg-emerald-400' : 'bg-rose-400'}" aria-hidden="true"></span></div>
+          <div class="hidden sm:block text-left leading-tight">
             <div class="text-[0.8rem] font-bold text-white whitespace-nowrap">${esc(t('header.qrLabel'))}</div>
             <span class="badge mt-1 ${open ? 'badge-open' : 'badge-closed'}"><span class="w-1.5 h-1.5 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
           </div>
         </button>
-        <button class="btn btn-indigo hdr-btn shrink-0" data-action="openPreview" aria-label="${esc(t('header.preview'))}" title="${esc(t('header.preview'))}">${icon('phone')}<span>${esc(t('header.preview'))}</span></button>
+        <button class="btn btn-indigo hdr-btn shrink-0" data-action="openPreview" aria-label="${esc(t('header.preview'))}" title="${esc(t('header.preview'))}">${icon('phone')}<span class="hidden sm:inline">${esc(t('header.preview'))}</span></button>
       </div>
     </div>
   </header>`;
@@ -86,11 +88,14 @@ const TABS = ['bracket', 'guess', 'draw'];
 function tabbar() {
   const i = Math.max(0, TABS.indexOf(app.tab));
   return `
-  <nav class="max-w-[1720px] mx-auto px-4 lg:px-8 pt-6">
+  <nav class="safe-x max-w-[1720px] mx-auto pt-4 sm:pt-6">
     <div class="tabbar glass rounded-[1.15rem] p-1.5 grid grid-cols-3" role="tablist">
       <div class="tab-indicator" style="left: calc(${i} * (100% - 12px) / 3 + 6px); width: calc((100% - 12px) / 3);"></div>
-      ${TABS.map((k) => `
-        <button class="tab-btn rounded-xl px-2 py-3 sm:py-3.5 text-sm sm:text-base lg:text-lg font-bold whitespace-nowrap" role="tab" aria-selected="${app.tab === k}" data-action="tab" data-tab="${k}">${esc(t(`tabs.${k}`))}</button>`).join('')}
+      ${TABS.map((k) => {
+        const [emo, ...rest] = t(`tabs.${k}`).split(' ');
+        return `
+        <button class="tab-btn rounded-xl px-1.5 sm:px-2 py-2 sm:py-3.5 min-h-[56px] sm:min-h-0 text-[0.8rem] leading-tight sm:leading-normal sm:text-base lg:text-lg font-bold flex flex-col sm:block items-center justify-center gap-0.5 text-center sm:whitespace-nowrap" role="tab" aria-selected="${app.tab === k}" data-action="tab" data-tab="${k}"><span aria-hidden="true">${esc(emo)}</span> <span>${esc(rest.join(' '))}</span></button>`;
+      }).join('')}
     </div>
   </nav>`;
 }
@@ -116,7 +121,7 @@ function teamCard(team) {
   const w = s.teamWinners[team];
   const winnerName = w != null ? names[w] : '';
   return `
-  <div class="glass team-${team} rounded-3xl p-5 relative overflow-hidden">
+  <div class="glass team-${team} rounded-3xl p-4 sm:p-5 relative overflow-hidden">
     <div class="absolute inset-x-0 top-0 h-1 team-bar opacity-80"></div>
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center gap-3">
@@ -132,7 +137,7 @@ function teamCard(team) {
         <div class="player-row ${on ? 'is-winner' : ''} rounded-2xl p-1.5 flex items-center gap-2">
           <span class="w-8 h-8 shrink-0 rounded-lg grid place-items-center text-sm font-black bg-white/5 team-accent">${i + 1}</span>
           <input class="field !py-2 text-base" data-bind="team" data-team="${team}" data-idx="${i}" value="${esc(n)}" placeholder="${esc(t('bracket.playerPlaceholder', { n: i + 1 }))}" maxlength="20" autocomplete="off" />
-          <button class="btn ${on ? 'btn-gold' : 'btn-ghost'} !px-3 !py-2 text-[0.82rem] shrink-0" data-action="pickTeamWinner" data-team="${team}" data-idx="${i}" title="${on ? esc(t('bracket.deselectHint')) : ''}">
+          <button class="btn ${on ? 'btn-gold' : 'btn-ghost'} !px-3 !py-2 max-sm:!px-2 max-sm:w-[4.75rem] text-[0.82rem] shrink-0" data-action="pickTeamWinner" data-team="${team}" data-idx="${i}" title="${on ? esc(t('bracket.deselectHint')) : ''}">
             ${on ? `${icon('crown', 'w-3.5 h-3.5')}${esc(t('bracket.picked'))}` : esc(t('bracket.pickWinner'))}
           </button>
         </div>`;
@@ -146,7 +151,7 @@ function byeCard() {
   const s = store.state;
   const has = !!s.bye.trim();
   return `
-  <div class="glass team-BYE rounded-3xl p-5 relative overflow-hidden flex flex-col">
+  <div class="glass team-BYE rounded-3xl p-4 sm:p-5 relative overflow-hidden flex flex-col">
     <div class="absolute inset-x-0 top-0 h-1 team-bar opacity-80"></div>
     <div class="flex items-center justify-between mb-4">
       <div class="flex items-center gap-3">
@@ -173,23 +178,23 @@ function finalCard(f) {
   const someChamp = !!s.champion;
   const initial = f.name ? [...f.name][0] : '';
   return `
-  <div class="finalist glass rounded-3xl px-6 pb-6 pt-9 lg:px-7 lg:pb-7 lg:pt-10 text-center flex flex-col items-center ${!f.ready ? 'is-empty' : ''} ${isChamp ? 'is-champion shine' : someChamp ? 'is-dim' : ''}">
+  <div class="finalist glass rounded-3xl px-3 pb-4 pt-7 sm:px-6 sm:pb-6 sm:pt-9 lg:px-7 lg:pb-7 lg:pt-10 text-center flex flex-col items-center ${!f.ready ? 'is-empty' : ''} ${isChamp ? 'is-champion shine' : someChamp ? 'is-dim' : ''}">
     <div class="relative mb-4">
       ${isChamp ? `<div class="absolute -top-7 left-1/2 -translate-x-1/2 text-gold-300 pop-in">${icon('crown', 'w-8 h-8')}</div>` : ''}
-      <div class="w-20 h-20 lg:w-24 lg:h-24 rounded-full grid place-items-center text-3xl lg:text-4xl font-black ${f.ready ? (isChamp ? 'bg-gradient-to-b from-gold-200 to-gold-500 text-navy-900' : 'bg-gradient-to-b from-indigo-400/40 to-indigo-600/30 text-white border border-white/15') : 'bg-white/[0.04] border border-dashed border-white/15 text-slate-600'}">
+      <div class="w-14 h-14 sm:w-20 sm:h-20 lg:w-24 lg:h-24 rounded-full grid place-items-center text-2xl sm:text-3xl lg:text-4xl font-black ${f.ready ? (isChamp ? 'bg-gradient-to-b from-gold-200 to-gold-500 text-navy-900' : 'bg-gradient-to-b from-indigo-400/40 to-indigo-600/30 text-white border border-white/15') : 'bg-white/[0.04] border border-dashed border-white/15 text-slate-600'}">
         ${f.ready ? esc(initial) : '?'}
       </div>
     </div>
-    <div class="min-h-[3rem] lg:min-h-[3.5rem] flex items-center">
+    <div class="min-h-[3rem] lg:min-h-[3.5rem] flex items-center max-w-full">
       ${f.ready
-        ? `<div class="text-3xl lg:text-4xl font-extrabold tracking-tight ${isChamp ? 'text-gold-grad' : 'text-white'} break-all">${esc(f.name)}</div>`
-        : `<div class="text-lg font-semibold text-slate-500">${esc(t('bracket.waiting'))}</div>`}
+        ? `<div class="text-xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight ${isChamp ? 'text-gold-grad' : 'text-white'} break-all text-balance">${esc(f.name)}</div>`
+        : `<div class="text-base sm:text-lg font-semibold text-slate-500">${esc(t('bracket.waiting'))}</div>`}
     </div>
-    <div class="mt-5 w-full">
+    <div class="mt-4 sm:mt-5 w-full">
       ${isChamp
-        ? `<button class="btn btn-gold w-full btn-lg" data-action="pickChampion" data-slot="${f.slot}">${icon('trophy', 'w-5 h-5')}${esc(t('bracket.champion'))}</button>
-           <button class="mt-2 text-xs text-slate-400 hover:text-slate-200 underline-offset-4 hover:underline" data-action="cancelChampion">${esc(t('bracket.cancelChampion'))}</button>`
-        : `<button class="btn btn-ghost w-full btn-lg" data-action="pickChampion" data-slot="${f.slot}" ${f.ready ? '' : 'disabled'}>${icon('trophy', 'w-5 h-5')}${esc(t('bracket.confirmChampion'))}</button>`}
+        ? `<button class="btn btn-gold w-full btn-lg final-btn" data-action="pickChampion" data-slot="${f.slot}">${icon('trophy', 'w-5 h-5')}${esc(t('bracket.champion'))}</button>
+           <button class="mt-1 px-3 py-2 lg:mt-2 lg:p-0 coarse-tap text-xs text-slate-400 hover:text-slate-200 underline-offset-4 hover:underline" data-action="cancelChampion">${esc(t('bracket.cancelChampion'))}</button>`
+        : `<button class="btn btn-ghost w-full btn-lg final-btn" data-action="pickChampion" data-slot="${f.slot}" ${f.ready ? '' : 'disabled'}>${icon('trophy', 'w-5 h-5')}${esc(t('bracket.confirmChampion'))}</button>`}
     </div>
   </div>`;
 }
@@ -210,8 +215,8 @@ function bracketTab() {
     ${sectionTitle('', `<span class="text-gold-grad">${esc(t('bracket.finalTitle'))}</span>`, t('bracket.finalSub'),
       `<span class="chip !cursor-default ${ready === 4 ? 'is-active' : ''}">${icon('users', 'w-4 h-4')}${esc(t('bracket.finalistsReady', { n: ready }))}</span>`)}
     <div class="relative">
-      <div class="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-b from-gold-400/[0.06] to-indigo-500/[0.06] blur-2xl pointer-events-none"></div>
-      <div class="relative grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+      <div class="absolute -inset-y-6 inset-x-0 sm:-inset-6 rounded-[2.5rem] bg-gradient-to-b from-gold-400/[0.06] to-indigo-500/[0.06] blur-2xl pointer-events-none"></div>
+      <div class="relative grid gap-3 sm:gap-5 grid-cols-2 xl:grid-cols-4">
         ${fs.map(finalCard).join('')}
       </div>
     </div>
@@ -246,7 +251,7 @@ function guessTab() {
   return `
   <section class="fade-up grid gap-6 lg:grid-cols-[minmax(320px,400px)_1fr] items-start">
     <div class="space-y-6 lg:sticky lg:top-[100px]">
-      <div class="glass rounded-3xl p-6">
+      <div class="glass rounded-3xl p-5 sm:p-6">
         <div class="flex items-start justify-between gap-3">
           <div>
             <h3 class="text-xl font-extrabold text-white">${esc(t('guessAdmin.qrCardTitle'))}</h3>
@@ -272,7 +277,7 @@ function guessTab() {
         </div>
       </div>
 
-      <div class="glass rounded-3xl p-6">
+      <div class="glass rounded-3xl p-5 sm:p-6">
         <div class="flex items-center gap-3 mb-4">
           <span class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-300 grid place-items-center">${icon('flask')}</span>
           <div>
@@ -288,7 +293,7 @@ function guessTab() {
     </div>
 
     <div class="space-y-6 min-w-0">
-      <div class="glass rounded-3xl p-6">
+      <div class="glass rounded-3xl p-5 sm:p-6">
         ${sectionTitle('', esc(t('guessAdmin.statsTitle')), t('guessAdmin.statsSub'), `<span class="text-sm text-slate-400 font-semibold">${esc(t('qrModal.count', { n: total }))}</span>`)}
         <div class="grid gap-4">
           ${fs.map((f) => {
@@ -310,7 +315,7 @@ function guessTab() {
         </div>
       </div>
 
-      <div class="glass rounded-3xl p-6">
+      <div class="glass rounded-3xl p-5 sm:p-6">
         ${sectionTitle('', esc(t('guessAdmin.rosterTitle')), t('guessAdmin.rosterSub'))}
         <div class="flex flex-col xl:flex-row xl:items-center gap-3 mb-4">
           <div class="flex flex-wrap gap-2">
@@ -323,7 +328,7 @@ function guessTab() {
           </label>
         </div>
         <div class="overflow-x-auto -mx-2 scroll-y">
-          <table class="roster w-full text-left min-w-[560px]">
+          <table class="roster w-full text-left sm:min-w-[560px]">
             <thead>
               <tr class="text-[0.8rem] text-slate-400 border-b border-white/[0.08]">
                 <th class="px-3 py-3 font-semibold w-16">${esc(t('guessAdmin.colClass'))}</th>
@@ -337,12 +342,12 @@ function guessTab() {
             <tbody>
               ${rows.length ? rows.map((g) => `
               <tr class="border-b border-white/[0.04]" data-key="${esc(g.id)}">
-                <td class="px-3 py-3 font-bold tabular-nums text-slate-200">${esc(g.cls)}</td>
-                <td class="px-3 py-3 font-bold tabular-nums text-slate-200">${esc(g.num)}</td>
-                <td class="px-3 py-3 font-semibold text-white text-[1.05rem]">${esc(g.name)}</td>
-                <td class="px-3 py-3"><span class="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${s.champion && g.pick === s.champion ? 'bg-gold-400/15 text-gold-200' : 'bg-white/[0.06] text-slate-200'}">${esc(finalistName(g.pick, g.pickName || t('guessAdmin.pickUnknown')))}</span></td>
+                <td class="r-cls px-3 py-3 font-bold tabular-nums text-slate-200">${esc(g.cls)}<span class="sm:hidden">${esc(t('common.clsSuffix'))}</span></td>
+                <td class="r-num px-3 py-3 font-bold tabular-nums text-slate-200">${esc(g.num)}<span class="sm:hidden">${esc(t('common.numSuffix'))}</span></td>
+                <td class="r-name px-3 py-3 font-semibold text-white text-[1.05rem] break-all">${esc(g.name)}</td>
+                <td class="r-pick px-3 py-3"><span class="inline-flex max-w-full break-all items-center gap-1.5 rounded-lg px-2.5 py-1 text-sm font-semibold ${s.champion && g.pick === s.champion ? 'bg-gold-400/15 text-gold-200' : 'bg-white/[0.06] text-slate-200'}">${esc(finalistName(g.pick, g.pickName || t('guessAdmin.pickUnknown')))}</span></td>
                 <td class="px-3 py-3 text-sm text-slate-400 tabular-nums hidden md:table-cell">${esc(fmtTime(g.createdAt))}</td>
-                <td class="px-3 py-3 text-right"><button class="btn btn-icon row-del border" data-action="deleteGuess" data-id="${esc(g.id)}" title="${esc(t('common.delete'))}" aria-label="${esc(t('common.delete'))}">${icon('trash')}</button></td>
+                <td class="r-del px-3 py-3 text-right"><button class="btn btn-icon row-del border" data-action="deleteGuess" data-id="${esc(g.id)}" title="${esc(t('common.delete'))}" aria-label="${esc(t('common.delete'))}">${icon('trash')}</button></td>
               </tr>`).join('') : `
               <tr><td colspan="6" class="px-3 py-16 text-center"><div class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-white/[0.04] border border-white/[0.07] grid place-items-center text-slate-500">${icon(total ? 'search' : 'users', 'w-5 h-5')}</div><div class="text-slate-400 font-medium">${esc(total ? t('guessAdmin.rosterEmpty') : t('guessAdmin.statsEmpty'))}</div></td></tr>`}
             </tbody>
@@ -382,11 +387,11 @@ function drawTab() {
   return `
   <section class="fade-up grid gap-6 lg:grid-cols-[minmax(320px,400px)_1fr] items-start">
     <div class="space-y-6 lg:sticky lg:top-[100px]">
-      <div class="glass rounded-3xl p-6">
+      <div class="glass rounded-3xl p-5 sm:p-6">
         <div class="grid grid-cols-2 gap-3">
           <div class="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-4 min-w-0">
             <div class="eyebrow">${esc(t('draw.championLabel'))}</div>
-            <div class="mt-2 text-2xl font-extrabold truncate ${champName ? 'text-gold-grad' : 'text-slate-500 !text-base !font-semibold'}">${esc(champName || '—')}</div>
+            <div class="mt-2 text-xl sm:text-2xl font-extrabold break-all line-clamp-2 sm:line-clamp-none sm:break-normal sm:truncate leading-tight ${champName ? 'text-gold-grad' : 'text-slate-500 !text-base !font-semibold'}">${esc(champName || '—')}</div>
           </div>
           <div class="rounded-2xl bg-white/[0.04] border border-white/[0.06] p-4">
             <div class="eyebrow">${esc(t('draw.correctLabel'))}</div>
@@ -399,9 +404,9 @@ function drawTab() {
           <p class="text-sm text-slate-400 mt-0.5">${esc(t('draw.settingsSub'))}</p>
           <div class="mt-4 flex items-center gap-3">
             <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="-1" ${n <= 1 ? 'disabled' : ''} aria-label="${esc(t('draw.decrease'))}" title="${esc(t('draw.decrease'))}">${icon('minus', 'w-5 h-5')}</button>
-            <div class="flex-1 relative">
-              <input class="field text-center !text-4xl !font-black !py-2.5 tabular-nums" type="number" inputmode="numeric" min="1" max="100" data-bind="drawCount" value="${n}" aria-label="${esc(t('draw.settingsTitle'))}" />
-              <span class="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">${esc(t('common.unitPeople'))}</span>
+            <div class="flex-1 min-w-0 relative">
+              <input class="field text-center !text-4xl !font-black !py-2.5 !pr-9 sm:!pr-3 tabular-nums" type="number" inputmode="numeric" min="1" max="100" data-bind="drawCount" value="${n}" aria-label="${esc(t('draw.settingsTitle'))}" />
+              <span class="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold pointer-events-none">${esc(t('common.unitPeople'))}</span>
             </div>
             <button class="btn btn-ghost !w-14 !h-14 !rounded-2xl" data-action="drawStep" data-d="1" ${n >= 100 ? 'disabled' : ''} aria-label="${esc(t('draw.increase'))}" title="${esc(t('draw.increase'))}">${icon('plus', 'w-5 h-5')}</button>
           </div>
@@ -439,8 +444,8 @@ function drawResults(d) {
   let order = d.winners.map((w, i) => ({ w, i }));
   if (app.drawSort === 'class') order = sortByClass(d.winners).map((w) => ({ w, i: d.winners.indexOf(w) }));
   return `
-  <div class="glass rounded-3xl p-6">
-    <div class="flex flex-wrap items-center gap-3 mb-6">
+  <div class="glass rounded-3xl p-5 sm:p-6">
+    <div class="draw-head flex flex-wrap items-center gap-2 sm:gap-3 mb-5 sm:mb-6">
       <div class="mr-auto">
         <h3 class="text-2xl lg:text-3xl font-extrabold text-white">${esc(t('draw.resultTitle'))}</h3>
         <div class="mt-1 text-slate-400 font-semibold"><span class="text-gold-200 text-xl font-black tabular-nums">${shown}</span> / <span class="tabular-nums">${total}</span>${esc(t('common.revealSuffix'))}</div>
@@ -453,11 +458,11 @@ function drawResults(d) {
       <button class="btn btn-indigo" data-action="revealNext" ${shown >= total ? 'disabled' : ''}>${icon('eye')}${esc(t('draw.next'))}</button>
       <button class="btn btn-gold" data-action="revealAll" ${shown >= total ? 'disabled' : ''}>${icon('sparkles')}${esc(t('draw.all'))}</button>
     </div>
-    <div class="grid gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 stagger">
+    <div class="grid gap-3 sm:gap-4 grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 stagger">
       ${order.map(({ w, i }) => {
         const r = d.revealed[i];
         return `
-        <div class="flip h-44 lg:h-48 ${r ? 'is-revealed' : ''}" data-key="card-${i}" data-action="revealOne" data-i="${i}" role="button" tabindex="0" aria-label="${r ? esc(w.name) : esc(t('draw.hidden'))}">
+        <div class="flip h-40 sm:h-44 lg:h-48 ${r ? 'is-revealed' : ''}" data-key="card-${i}" data-action="revealOne" data-i="${i}" role="button" tabindex="0" aria-label="${r ? esc(w.name) : esc(t('draw.hidden'))}">
           <div class="flip-inner">
             <div class="flip-face card-mystery grid place-items-center p-4 text-center">
               <span class="absolute top-3 left-4 text-xs font-black text-indigo-200/70 tabular-nums">#${i + 1}</span>
@@ -471,7 +476,7 @@ function drawResults(d) {
               <span class="absolute top-3 right-4 text-gold-300/80">${icon('crown', 'w-4 h-4')}</span>
               <div class="min-w-0 w-full">
                 <div class="text-sm font-bold text-gold-100/80 tabular-nums">${esc(t('draw.clsNum', { cls: w.cls, num: w.num }))}</div>
-                <div class="mt-1.5 text-2xl lg:text-3xl font-black text-white break-all leading-tight">${esc(w.name)}</div>
+                <div class="mt-1.5 text-2xl lg:text-3xl font-black text-white break-all text-balance leading-tight">${esc(w.name)}</div>
               </div>
             </div>
           </div>
@@ -479,7 +484,7 @@ function drawResults(d) {
       }).join('')}
     </div>
     <div class="mt-6 flex justify-end">
-      <button class="text-sm text-slate-400 hover:text-white inline-flex items-center gap-1.5" data-action="redraw">${icon('shuffle', 'w-4 h-4')}${esc(t('draw.redraw'))}</button>
+      <button class="text-sm text-slate-400 hover:text-white inline-flex items-center gap-1.5 coarse-tap px-2 py-2 -mx-2 lg:p-0 lg:mx-0" data-action="redraw">${icon('shuffle', 'w-4 h-4')}${esc(t('draw.redraw'))}</button>
     </div>
   </div>`;
 }
@@ -493,14 +498,14 @@ export function adminModal() {
     const name = finalistName(s.champion);
     return `
     <div class="modal-backdrop grid place-items-center p-4" data-action="closeModal" data-self="1">
-      <div class="modal-panel glass-strong gold-ring rounded-[2rem] w-full max-w-3xl px-6 py-12 sm:p-16 text-center relative overflow-hidden">
+      <div class="modal-panel glass-strong gold-ring rounded-[2rem] w-full max-w-3xl px-6 py-10 sm:p-16 short:px-8 short:py-6 text-center relative overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(240,187,75,0.25),transparent)] pointer-events-none"></div>
         <div class="relative">
-          <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-b from-gold-200 to-gold-500 text-navy-900 grid place-items-center shadow-[0_0_80px_-10px_rgba(240,187,75,0.9)] pop-in">${icon('trophy', 'w-12 h-12 sm:w-14 sm:h-14')}</div>
-          <div class="mt-8 text-3xl sm:text-5xl font-black text-gold-grad tracking-tight">${esc(t('championModal.title'))}</div>
-          <div class="mt-6 text-6xl sm:text-8xl font-black text-white tracking-tight break-all pop-in" style="animation-delay:.15s">${esc(name)}</div>
-          <p class="mt-6 text-lg sm:text-xl text-slate-300">${esc(t('championModal.sub'))}</p>
-          <button class="mt-10 btn btn-gold btn-lg min-w-40" data-action="closeModal">${esc(t('championModal.close'))}</button>
+          <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 short:w-16 short:h-16 rounded-full bg-gradient-to-b from-gold-200 to-gold-500 text-navy-900 grid place-items-center shadow-[0_0_80px_-10px_rgba(240,187,75,0.9)] pop-in">${icon('trophy', 'w-12 h-12 sm:w-14 sm:h-14 short:w-8 short:h-8')}</div>
+          <div class="mt-8 short:mt-4 text-3xl sm:text-5xl short:text-3xl font-black text-gold-grad tracking-tight">${esc(t('championModal.title'))}</div>
+          <div class="champ-name mt-6 short:mt-3 font-black text-white tracking-tight break-all text-balance pop-in" style="animation-delay:.15s">${esc(name)}</div>
+          <p class="mt-6 short:mt-3 text-lg sm:text-xl text-slate-300">${esc(t('championModal.sub'))}</p>
+          <button class="mt-10 short:mt-5 btn btn-gold btn-lg min-w-40" data-action="closeModal">${esc(t('championModal.close'))}</button>
         </div>
       </div>
     </div>`;
@@ -509,19 +514,19 @@ export function adminModal() {
     const open = s?.guessOpen !== false;
     return `
     <div class="modal-backdrop grid place-items-center p-4" data-action="closeModal" data-self="1">
-      <div class="modal-panel glass-strong rounded-[2rem] w-full max-w-[min(92vw,1100px)] p-6 sm:p-10 relative">
-        <button class="absolute top-4 right-4 btn btn-ghost btn-icon !rounded-full" data-action="closeModal" aria-label="${esc(t('common.close'))}" title="${esc(t('common.close'))}">${icon('x', 'w-5 h-5')}</button>
-        <div class="grid md:grid-cols-[auto_minmax(340px,1fr)] gap-8 md:gap-12 items-center">
-          <div class="qr-box p-5 sm:p-6 mx-auto w-[min(78vw,62vh)] md:w-[min(40vw,66vh)] ${open ? '' : 'opacity-40 grayscale'}" id="qr-big" data-morph-skip></div>
+      <div class="modal-panel glass-strong rounded-[2rem] w-full max-w-[min(92vw,1100px)] px-5 pb-6 pt-16 sm:p-10 short:p-6 relative">
+        <button class="absolute top-3 right-3 sm:top-4 sm:right-4 z-10 btn btn-ghost btn-icon !rounded-full" data-action="closeModal" aria-label="${esc(t('common.close'))}" title="${esc(t('common.close'))}">${icon('x', 'w-5 h-5')}</button>
+        <div class="grid md:grid-cols-[auto_minmax(340px,1fr)] gap-6 sm:gap-8 md:gap-12 short:gap-8 items-center">
+          <div class="qr-box qr-big-box p-4 sm:p-6 mx-auto w-[min(78vw,62vh)] md:w-[min(40vw,66vh)] ${open ? '' : 'opacity-40 grayscale'}" id="qr-big" data-morph-skip></div>
           <div class="text-center md:text-left">
             <span class="badge ${open ? 'badge-open' : 'badge-closed'} text-base !px-4 !py-1.5"><span class="w-2 h-2 rounded-full ${open ? 'bg-emerald-400' : 'bg-rose-400'}"></span>${esc(open ? t('status.open') : t('status.closed'))}</span>
-            <h2 class="mt-5 text-5xl xl:text-6xl font-black text-gold-grad tracking-tight leading-[1.1] whitespace-nowrap">${esc(t('qrModal.title'))}</h2>
+            <h2 class="mt-5 short:mt-3 text-[2.5rem] sm:text-5xl xl:text-6xl short:text-4xl font-black text-gold-grad tracking-tight leading-[1.1] whitespace-nowrap">${esc(t('qrModal.title'))}</h2>
             <p class="mt-4 text-xl lg:text-2xl text-slate-200 font-semibold leading-snug max-w-md md:mx-0 mx-auto">${esc(t('qrModal.sub'))}</p>
-            <div class="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white/[0.06] border border-white/10 px-5 py-4">
+            <div class="mt-8 short:mt-4 inline-flex items-center gap-3 rounded-2xl bg-white/[0.06] border border-white/10 px-5 py-4 short:py-3">
               ${icon('users', 'w-7 h-7 text-indigo-300')}
-              <span class="text-3xl lg:text-4xl font-black text-white tabular-nums whitespace-nowrap">${esc(t('qrModal.count', { n: store.guesses.length }))}</span>
+              <span class="text-[1.65rem] sm:text-3xl lg:text-4xl short:text-2xl font-black text-white tabular-nums whitespace-nowrap">${esc(t('qrModal.count', { n: store.guesses.length }))}</span>
             </div>
-            <div class="mt-6 text-sm text-slate-500 break-all font-mono leading-relaxed">${esc(guessUrl())}</div>
+            <div class="mt-6 short:mt-3 text-sm text-slate-500 break-all font-mono leading-relaxed">${esc(guessUrl())}</div>
           </div>
         </div>
       </div>
@@ -539,8 +544,8 @@ export function adminView() {
   return `
     ${header()}
     ${tabbar()}
-    <main class="max-w-[1720px] mx-auto px-4 lg:px-8 py-8 pb-24" data-key="tab-${app.tab}">${body}</main>
-    ${!audio.started && audio.prefs.bgm ? `<div class="fixed bottom-5 left-5 z-30 pointer-events-none glass-strong rounded-full pl-3 pr-4 py-2 text-sm text-slate-300 flex items-center gap-2 fade-up">${icon('music', 'w-4 h-4 text-gold-300')}${esc(t('media.tapToStart'))}</div>` : ''}`;
+    <main class="safe-x max-w-[1720px] mx-auto pt-6 sm:pt-8 safe-pb" data-key="tab-${app.tab}">${body}</main>
+    ${!audio.started && audio.prefs.bgm ? `<div class="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-[max(1.25rem,env(safe-area-inset-left))] z-30 pointer-events-none glass-strong rounded-full pl-3 pr-4 py-2 text-sm text-slate-300 flex items-center gap-2 fade-up">${icon('music', 'w-4 h-4 text-gold-300')}${esc(t('media.tapToStart'))}</div>` : ''}`;
 }
 
 /* ================================================================== */
@@ -591,12 +596,12 @@ async function runCloseCountdown() {
   const count = store.guesses.length;
   overlay(`
     <div class="modal-backdrop !z-[100] grid place-items-center p-4">
-      <div class="modal-panel glass-strong gold-ring rounded-[2rem] w-full max-w-xl p-10 sm:p-14 text-center">
-        <div class="mx-auto w-20 h-20 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 grid place-items-center pop-in">${icon('lock', 'w-9 h-9')}</div>
-        <h2 class="mt-6 text-3xl sm:text-5xl font-black text-white tracking-tight">${esc(t('closing.doneTitle'))}</h2>
-        <div class="mt-8 text-slate-400 font-semibold text-lg">${esc(t('closing.doneBody'))}</div>
-        <div class="mt-2 text-7xl sm:text-8xl font-black text-gold-grad tabular-nums">${count}<span class="text-3xl sm:text-4xl ml-1">${esc(t('common.unitPeople'))}</span></div>
-        <button class="mt-10 btn btn-gold btn-lg min-w-40" id="cd-ok">${esc(t('closing.ok'))}</button>
+      <div class="modal-panel glass-strong gold-ring rounded-[2rem] w-full max-w-xl px-6 py-10 sm:p-14 short:px-8 short:py-6 text-center">
+        <div class="mx-auto w-20 h-20 short:w-14 short:h-14 rounded-full bg-rose-500/15 border border-rose-400/30 text-rose-200 grid place-items-center pop-in">${icon('lock', 'w-9 h-9')}</div>
+        <h2 class="mt-6 short:mt-3 text-3xl sm:text-5xl short:text-3xl font-black text-white tracking-tight text-balance">${esc(t('closing.doneTitle'))}</h2>
+        <div class="mt-8 short:mt-3 text-slate-400 font-semibold text-lg">${esc(t('closing.doneBody'))}</div>
+        <div class="mt-2 text-7xl sm:text-8xl short:text-6xl font-black text-gold-grad tabular-nums">${count}<span class="text-3xl sm:text-4xl ml-1">${esc(t('common.unitPeople'))}</span></div>
+        <button class="mt-10 short:mt-4 btn btn-gold btn-lg min-w-40" id="cd-ok">${esc(t('closing.ok'))}</button>
       </div>
     </div>`).querySelector('#cd-ok').addEventListener('click', () => { clearOverlay(); });
   app.busy = false; rerender();
@@ -611,10 +616,10 @@ async function runDraw() {
   const root = overlay(`
     <div class="modal-backdrop !z-[100] !bg-navy-950/90 grid place-items-center p-4 overflow-hidden">
       <div class="absolute inset-0 bg-[radial-gradient(50%_40%_at_50%_45%,rgba(99,102,241,0.35),transparent)]"></div>
-      <div class="relative text-center w-full max-w-4xl">
+      <div class="relative text-center w-full max-w-4xl m-auto">
         <div class="inline-flex items-center gap-2 rounded-full bg-white/[0.06] border border-white/10 px-5 py-2 text-lg sm:text-2xl font-bold text-gold-100">${icon('gift', 'w-6 h-6 text-gold-300')}${esc(t('draw.rolling'))}</div>
-        <div class="mt-10 h-[min(30vw,16rem)] min-h-[8rem] grid place-items-center glow-gold" id="dr-stage"></div>
-        <div class="mt-6 glass rounded-3xl px-6 py-6 mx-auto max-w-2xl">
+        <div class="mt-10 short:mt-3 h-[min(30vw,16rem)] min-h-[8rem] short:h-[40vh] short:min-h-0 grid place-items-center glow-gold" id="dr-stage"></div>
+        <div class="mt-6 short:mt-3 glass rounded-3xl px-5 py-5 sm:px-6 sm:py-6 short:py-3 mx-auto max-w-2xl">
           <div class="roller text-white tabular-nums truncate" id="dr-roll">&nbsp;</div>
         </div>
       </div>
@@ -627,7 +632,7 @@ async function runDraw() {
     roll.textContent = `${t('draw.clsNum', { cls: g.cls, num: g.num })} ${g.name}`;
   }, 65);
   for (const k of [3, 2, 1]) {
-    stage.innerHTML = `<div class="countdown-num !text-[min(30vw,15rem)] text-gold-grad">${k}</div>`;
+    stage.innerHTML = `<div class="countdown-num draw-num text-gold-grad">${k}</div>`;
     await sleep(1030);
   }
   clearInterval(rollTimer);
